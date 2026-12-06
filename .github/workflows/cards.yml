@@ -1,0 +1,25 @@
+name: Refresh README cards
+on:
+  schedule: [{ cron: "0 2 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch contribution calendar
+        env:
+          # GH_PAT (read:user) counts private contributions too; falls back to public-only
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          gh api graphql -f query='query{user(login:"${{ github.repository_owner }}"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}' > data/contributions.json
+      - name: Render README cards
+        run: python scripts/render_cards.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add cards data
+          git diff --cached --quiet || git commit -m "Refresh README cards" && git push

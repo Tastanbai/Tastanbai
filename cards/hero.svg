@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290"><style>
+text{font-family:-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:#efe7d8}
+.mono{font-family:ui-monospace,'SF Mono','Cascadia Code',Consolas,monospace}
+.jp{font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP','MS Mincho',serif}
+@keyframes slash{0%{stroke-dashoffset:900;opacity:1}60%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.0}}
+@keyframes petal{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-120px,320px) rotate(540deg)}}
+.muted{fill:#9a917f}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%{r:4;opacity:1}100%{r:12;opacity:0}}
+@keyframes swing{0%{opacity:0;transform:translateY(60px) rotate(-6deg)}70%{opacity:1;transform:translateY(-6px) rotate(1deg)}100%{transform:none}}
+.a{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+.fb{transform-box:fill-box;transform-origin:center}
+.bar{transform-box:fill-box;transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect x=".5" y=".5" width="839" height="289" rx="14" fill="#111013" stroke="#2a2622"/>
+<defs><linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#efe7d8"/><stop offset=".45" stop-color="#efe7d8"/>
+<stop offset=".5" stop-color="#c9a227"/><stop offset=".55" stop-color="#efe7d8"/><stop offset="1" stop-color="#efe7d8"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;1 0" keyTimes="0;.35;1" dur="5s" begin="2s" repeatCount="indefinite"/>
+</linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#c8102e" stop-opacity=".9"/><stop offset="1" stop-color="#c8102e" stop-opacity=".75"/></radialGradient></defs>
+<circle cx="690" cy="140" r="96" fill="url(#sun)" style="animation:fade 1.2s cubic-bezier(.2,.8,.2,1) 0.00s both"/>
+<text x="690" y="182" font-size="128" text-anchor="middle" class="jp a" fill="#111013" style="fill:#111013;animation:fade 1s .4s both">侍</text>
+<g><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 7s 0.0s linear infinite" transform="translate(430 -10)"/><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 8s 1.3s linear infinite" transform="translate(485 -10)"/><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 9s 2.6s linear infinite" transform="translate(540 -10)"/><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 10s 3.9s linear infinite" transform="translate(595 -10)"/><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 7s 5.2s linear infinite" transform="translate(650 -10)"/><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 8s 6.5s linear infinite" transform="translate(705 -10)"/><path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" style="animation:petal 9s 7.8s linear infinite" transform="translate(760 -10)"/></g>
+<line x1="610" y1="236" x2="800" y2="40" stroke="#efe7d8" stroke-width="2.5" stroke-dasharray="900" class="a" style="animation:slash .9s 1s both"/>
+<text x="40" y="56" font-size="14" class="mono muted" style="animation:fade 0.6s cubic-bezier(.2,.8,.2,1) 0.00s both">道 · ~/tastanbai $ whoami</text>
+<text x="40" y="108" font-size="46" font-weight="700" style="animation:rise 0.7s cubic-bezier(.2,.8,.2,1) 0.15s both">Tastanbek</text>
+<g style="animation:rise 0.7s cubic-bezier(.2,.8,.2,1) 0.30s both"><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullaev</text></g>
+<text x="300" y="158" font-size="15" class="muted" style="animation:rise 0.6s cubic-bezier(.2,.8,.2,1) 0.50s both">Fullstack · Python / FastAPI / React</text>
+<g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.40s both"><rect x="40" y="196" width="64" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="72.0" y="215" font-size="13" text-anchor="middle" class="mono">Python</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.46s both"><rect x="112" y="196" width="72" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="148.0" y="215" font-size="13" text-anchor="middle" class="mono">FastAPI</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.52s both"><rect x="192" y="196" width="64" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="224.0" y="215" font-size="13" text-anchor="middle" class="mono">Django</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.58s both"><rect x="264" y="196" width="56" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="292.0" y="215" font-size="13" text-anchor="middle" class="mono">React</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.64s both"><rect x="328" y="196" width="96" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="376.0" y="215" font-size="13" text-anchor="middle" class="mono">TypeScript</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.70s both"><rect x="432" y="196" width="96" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="480.0" y="215" font-size="13" text-anchor="middle" class="mono">PostgreSQL</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.76s both"><rect x="536" y="196" width="56" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="564.0" y="215" font-size="13" text-anchor="middle" class="mono">Redis</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.82s both"><rect x="600" y="196" width="64" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="632.0" y="215" font-size="13" text-anchor="middle" class="mono">Docker</text></g><g style="animation:rise 0.5s cubic-bezier(.2,.8,.2,1) 1.88s both"><rect x="672" y="196" width="40" height="28" rx="4" fill="#18161a" stroke="#2a2622"/><text x="692.0" y="215" font-size="13" text-anchor="middle" class="mono">LLM</text></g>
+<g style="animation:fade 0.6s cubic-bezier(.2,.8,.2,1) 2.00s both">
+<circle cx="46" cy="258" r="4" fill="#c8102e" class="a" style="animation:pulse 1.6s 2.4s infinite"/>
+<circle cx="46" cy="258" r="4" fill="#c8102e"/>
+<text x="60" y="263" font-size="14" class="muted">Путь: Scano — мониторинг СМИ и соцсетей · ERP и автоматизация · Астана</text></g></svg>
