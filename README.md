@@ -12,14 +12,18 @@
 
 <p align="center">
 <img src="./cards/project-monitoring.svg" width="49.5%" alt="Media & social monitoring platform"/>
+<img src="./cards/project-hr.svg" width="49.5%" alt="HR platform"/>
+</p>
+<p align="center">
 <img src="./cards/project-erp.svg" width="49.5%" alt="ERP for a travel company"/>
+<img src="./cards/project-warehouse.svg" width="49.5%" alt="Warehouse & assets with 1C"/>
 </p>
 <p align="center">
 <img src="./cards/project-timesheets.svg" width="49.5%" alt="Timesheet system for oilfield crews"/>
-<img src="./cards/project-safety.svg" width="49.5%" alt="Safety training & testing service"/>
+<img src="./cards/project-school.svg" width="49.5%" alt="School platform: canteen + library"/>
 </p>
 <p align="center">
-<img src="./cards/project-school.svg" width="49.5%" alt="School platform: canteen + library"/>
+<img src="./cards/project-safety.svg" width="49.5%" alt="Safety training & testing service"/>
 <img src="./cards/project-payments.svg" width="49.5%" alt="Payments & e-commerce backend"/>
 </p>
 
