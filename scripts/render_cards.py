@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "cards"
 STATIC = os.getenv("STATIC") == "1"
 
-INK, MUTED, PAPER, LINE = "#efe7d8", "#9a917f", "#111013", "#2a2622"
+INK, MUTED, PAPER, LINE = "#efe7d8", "#a39a88", "#28272c", "#3a383f"
 BLUE, RED, YELLOW = "#c8102e", "#c8102e", "#c9a227"
-GOLD, CARD = "#c9a227", "#18161a"
+GOLD, CARD = "#c9a227", "#323036"
 SERIF = "'Yu Mincho','Hiragino Mincho ProN','Noto Serif CJK JP','MS Mincho',serif"
 SANS = "-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,'SF Mono','Cascadia Code',Consolas,monospace"
@@ -73,15 +73,18 @@ def stats(weeks):
     return active, best_streak, busiest, months
 
 
+SAMURAI = __import__("base64").b64encode((ROOT / "assets/samurai.jpg").read_bytes()).decode()
+
+
 def hero():
-    chips = ["Python", "FastAPI", "Django", "React", "TypeScript", "PostgreSQL", "Redis", "Docker", "LLM"]
+    chips = ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Redis", "Docker"]
     x, chip_svg = 40, []
     for i, c in enumerate(chips):
-        w = 16 + len(c) * 8
+        w = 12 + len(c) * 7
         chip_svg.append(f'<g {anim("rise", .5, 1.4 + i * .06)}><rect x="{x}" y="196" width="{w}" height="28" rx="4" '
-                        f'fill="{CARD}" stroke="{LINE}"/><text x="{x + w / 2}" y="215" font-size="13" text-anchor="middle" '
+                        f'fill="{CARD}" stroke="{LINE}"/><text x="{x + w / 2}" y="214" font-size="12" text-anchor="middle" '
                         f'class="mono">{c}</text></g>')
-        x += w + 8
+        x += w + 6
     petals = "".join(
         f'<path d="M0 0c4-6 12-6 12 0s-8 10-12 0z" fill="#e8a0ae" opacity=".75" class="a" '
         f'style="animation:petal {7 + i % 4}s {i * 1.3:.1f}s linear infinite" transform="translate({430 + i * 55} -10)"/>'
@@ -92,22 +95,8 @@ def hero():
 {'' if STATIC else '<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;1 0" keyTimes="0;.35;1" dur="5s" begin="2s" repeatCount="indefinite"/>'}
 </linearGradient>
 <radialGradient id="sun"><stop offset="0" stop-color="{RED}" stop-opacity=".9"/><stop offset="1" stop-color="{RED}" stop-opacity=".75"/></radialGradient></defs>
-<circle cx="690" cy="140" r="96" fill="url(#sun)" {anim("fade", 1.2, 0)}/>
-<g fill="#0b0a0c" {anim("rise", 1, .5)}>
-<path d="M664 74 Q690 40 716 74 Q702 60 690 62 Q678 60 664 74Z" fill="{GOLD}"/>
-<path d="M674 92 Q674 70 690 68 Q706 70 706 92 L712 98 L668 98Z"/>
-<circle cx="690" cy="104" r="11"/>
-<path d="M650 124 Q690 108 730 124 L742 150 L722 156 L716 140 L664 140 L658 156 L638 150Z"/>
-<path d="M666 138 L714 138 L716 176 L664 176Z"/>
-<path d="M662 172 L718 172 L738 236 L642 236Z"/>
-<path d="M670 176 L676 236 L670 236Z" fill="#2a2326"/>
-<path d="M710 176 L704 236 L710 236Z" fill="#2a2326"/>
-<path d="M718 150 L724 146 L728 152 L722 156Z"/>
-<g transform="rotate(-38 724 150)"><rect x="722" y="58" width="4" height="92" rx="1" fill="#d9d4cc"/><rect x="719" y="148" width="10" height="3" fill="{GOLD}"/><rect x="721.5" y="151" width="5" height="18" fill="#0b0a0c"/></g>
-<path d="M668 160 L644 214 L650 216 L674 166Z"/>
-</g>
+<image x="584" y="22" width="246" height="246" href="data:image/jpeg;base64,{SAMURAI}" {anim("fade", 1.2, .2)}/>
 <g>{petals}</g>
-<line x1="610" y1="236" x2="800" y2="40" stroke="{INK}" stroke-width="2.5" stroke-dasharray="900" opacity="0" class="a" style="animation:slash .9s 1s both"/>
 <text x="40" y="56" font-size="14" class="mono muted" {anim("fade", .6, 0)}>~/tastanbai $ whoami</text>
 <text x="40" y="108" font-size="46" font-weight="700" {anim("rise", .7, .15)}>Tastanbek</text>
 <g {anim("rise", .7, .3)}><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullayev</text></g>
@@ -123,7 +112,7 @@ def hero():
 def graph(weeks):
     cell, gap, x0, y0 = 12, 3, 32, 46
     mx = max(c for w in weeks for _, c in w) or 1
-    shades = ["#221f22", "#5a1420", "#8a1426", "#b3122b", "#e0213f"]
+    shades = ["#36343a", "#5a1420", "#8a1426", "#b3122b", "#e0213f"]
     rects = []
     for wi, w in enumerate(weeks):
         for d, c in w:
@@ -146,7 +135,7 @@ def months_card(months, active, best_streak, busiest):
     for i, k in enumerate(keys):
         h = max(3, hmax * months[k] / mx)
         x = x0 + i * (bw + gap)
-        col = RED if k == best else "#3a332c"
+        col = RED if k == best else "#4a4650"
         bars.append(f'<rect class="a bar" style="animation:grow .7s {.2 + i * .07:.2f}s both" x="{x}" y="{base - h:.1f}" '
                     f'width="{bw}" height="{h:.1f}" rx="5" fill="{col}"/>'
                     f'<text x="{x + bw / 2}" y="{base + 20}" font-size="12" text-anchor="middle" class="muted">{names[k[1] - 1]}</text>')
