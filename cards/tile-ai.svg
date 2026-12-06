@@ -20,6 +20,6 @@ text{font-family:-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:
 <rect x="16" y="1" width="238" height="4" rx="2" fill="#e8a0ae"/>
 <circle cx="240" cy="34" r="6" fill="#e8a0ae"/>
 <circle cx="240" cy="34" r="6" fill="none" stroke="#e8a0ae" class="a" style="animation:pulse 2s 1.56s infinite"/>
-<text x="22" y="40" font-size="13" font-weight="700" class="mono jp" fill="#e8a0ae" style="fill:#e8a0ae">AI</text>
+<text x="22" y="40" font-size="13" font-weight="700" class="mono" fill="#e8a0ae" style="fill:#e8a0ae">AI</text>
 <text x="22" y="86" font-size="30" font-weight="700">LLM</text>
 <text x="22" y="120" font-size="14" class="muted"><tspan x="22" dy="0">Claude / OpenAI API, Whisper,</tspan><tspan x="22" dy="19">assistants; daily work with</tspan><tspan x="22" dy="19">Claude Code</tspan></text></g></svg>

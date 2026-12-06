@@ -177,11 +177,72 @@ def tile(i, key, col, tag, title, text):
 <rect x="16" y="1" width="{tw - 32}" height="4" rx="2" fill="{col}"/>
 <circle cx="{tw - 30}" cy="34" r="6" fill="{col}"/>
 <circle cx="{tw - 30}" cy="34" r="6" fill="none" stroke="{col}" class="a" style="animation:pulse 2s {d + 1:.2f}s infinite"/>
-<text x="22" y="40" font-size="13" font-weight="700" class="mono jp" fill="{col}" style="fill:{col}">{tag}</text>
+<text x="22" y="40" font-size="13" font-weight="700" class="mono" fill="{col}" style="fill:{col}">{tag}</text>
 <text x="22" y="86" font-size="30" font-weight="700">{escape(title)}</text>
 <text x="22" y="120" font-size="14" class="muted">{tspans}</text></g>"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw}" height="{th}" viewBox="0 0 {tw} {th}">'
             f"<style>{BASE_CSS}</style>{body}</svg>")
+
+PROJECTS = [
+    ("monitoring", RED, "Media & social monitoring", ["FastAPI", "React", "TypeScript", "Celery", "Playwright"],
+     ["Scrapers for 10+ platforms: Facebook, Telegram, TikTok...",
+      "AI Analyst on Claude / OpenAI API, Whisper",
+      "Production on 5 servers, Docker, CI/CD, GCP"]),
+    ("erp", GOLD, "ERP for a travel company", ["Django 5", "PostgreSQL", "Nginx", "Docker"],
+     ["Requests, procurement, warehouses, payments, tasks",
+      "Built from a formal specification",
+      "Mobile-friendly web app, no native app needed"]),
+    ("timesheets", "#e8a0ae", "Timesheets for oilfield crews", ["React", "TypeScript", "Django REST", "Celery", "Redis"],
+     ["Foremen log hours from a phone",
+      "Sign-off chain: foreman → managers → client",
+      "Automatic error checks, export to 1C"]),
+    ("safety", RED, "Safety training & testing", ["React", "TypeScript", "Django REST", "PostgreSQL"],
+     ["Test by QR code from a phone, no registration",
+      "Random question sets, time limits, attempts",
+      "Results journal and Excel export"]),
+    ("school", GOLD, "School platform: canteen + library", ["Django REST", "React", "MySQL", "Redis", "Docker"],
+     ["Two modules, one account, three languages",
+      "Designed for 10,000+ users",
+      "Agent for Hikvision access-control terminals"]),
+    ("payments", "#e8a0ae", "Payments & e-commerce backend", ["Django", "DRF", "FastAPI", "PostgreSQL", "MySQL"],
+     ["Orders, payments, receipts, fiscalization",
+      "Kaspi, Halyk and Webkassa integrations",
+      "Query and service performance tuning"]),
+]
+
+
+def project(i, key, col, title, stack, points):
+    pw, ph = 412, 200
+    chips, x = [], 22
+    for c in stack:
+        w = 12 + len(c) * 7
+        chips.append(f'<rect x="{x}" y="64" width="{w}" height="22" rx="4" fill="{CARD}" stroke="{LINE}"/>'
+                     f'<text x="{x + w / 2}" y="79" font-size="11" text-anchor="middle" class="mono">{escape(c)}</text>')
+        x += w + 5
+    lines, y = [], 116
+    for pt in points:
+        words, cur, wrapped = pt.split(), "", []
+        for w_ in words:
+            if len(cur) + len(w_) > 50:
+                wrapped.append(cur); cur = w_
+            else:
+                cur = (cur + " " + w_).strip()
+        wrapped.append(cur)
+        for j, l in enumerate(wrapped):
+            if j == 0:
+                lines.append(f'<rect x="22" y="{y - 8}" width="6" height="6" rx="1" fill="{col}"/>')
+            lines.append(f'<text x="36" y="{y}" font-size="13" class="muted">{escape(l)}</text>')
+            y += 19
+        y += 5
+    d = .15 + (i % 2) * .15
+    body = f"""<g class="a" style="animation:rise .8s {d:.2f}s both">
+<rect x="1" y="1" width="{pw - 2}" height="{ph - 2}" rx="14" fill="{PAPER}" stroke="{LINE}"/>
+<rect x="16" y="1" width="{pw - 32}" height="4" rx="2" fill="{col}"/>
+<text x="22" y="44" font-size="19" font-weight="700">{escape(title)}</text>
+{''.join(chips)}{''.join(lines)}</g>"""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{pw}" height="{ph}" viewBox="0 0 {pw} {ph}">'
+            f"<style>{BASE_CSS}</style>{body}</svg>")
+
 
 
 def main():
@@ -192,6 +253,8 @@ def main():
              "months.svg": months_card(months, active, best_streak, busiest)}
     for i, t in enumerate(TILES):
         files[f"tile-{t[0]}.svg"] = tile(i, *t)
+    for i, pr in enumerate(PROJECTS):
+        files[f"project-{pr[0]}.svg"] = project(i, *pr)
     for name, content in files.items():
         (OUT / name).write_text(content, "utf-8")
     print(f"rendered {len(files)} cards, total={total}, active={active}, streak={best_streak}")

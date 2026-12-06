@@ -20,6 +20,6 @@ text{font-family:-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:
 <rect x="16" y="1" width="238" height="4" rx="2" fill="#c8102e"/>
 <circle cx="240" cy="34" r="6" fill="#c8102e"/>
 <circle cx="240" cy="34" r="6" fill="none" stroke="#c8102e" class="a" style="animation:pulse 2s 1.20s infinite"/>
-<text x="22" y="40" font-size="13" font-weight="700" class="mono jp" fill="#c8102e" style="fill:#c8102e">BUILD</text>
+<text x="22" y="40" font-size="13" font-weight="700" class="mono" fill="#c8102e" style="fill:#c8102e">BUILD</text>
 <text x="22" y="86" font-size="30" font-weight="700">Scano</text>
 <text x="22" y="120" font-size="14" class="muted"><tspan x="22" dy="0">Media &amp; social monitoring:</tspan><tspan x="22" dy="19">FastAPI, React, scrapers for</tspan><tspan x="22" dy="19">10+ platforms, LLM analyst</tspan></text></g></svg>
