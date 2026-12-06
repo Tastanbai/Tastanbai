@@ -93,10 +93,9 @@ def hero():
 </linearGradient>
 <radialGradient id="sun"><stop offset="0" stop-color="{RED}" stop-opacity=".9"/><stop offset="1" stop-color="{RED}" stop-opacity=".75"/></radialGradient></defs>
 <circle cx="690" cy="140" r="96" fill="url(#sun)" {anim("fade", 1.2, 0)}/>
-<text x="690" y="182" font-size="128" text-anchor="middle" class="jp a" fill="{PAPER}" style="fill:{PAPER};animation:fade 1s .4s both">侍</text>
 <g>{petals}</g>
 <line x1="610" y1="236" x2="800" y2="40" stroke="{INK}" stroke-width="2.5" stroke-dasharray="900" class="a" style="animation:slash .9s 1s both"/>
-<text x="40" y="56" font-size="14" class="mono muted" {anim("fade", .6, 0)}>道 · ~/tastanbai $ whoami</text>
+<text x="40" y="56" font-size="14" class="mono muted" {anim("fade", .6, 0)}>~/tastanbai $ whoami</text>
 <text x="40" y="108" font-size="46" font-weight="700" {anim("rise", .7, .15)}>Tastanbek</text>
 <g {anim("rise", .7, .3)}><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullayev</text></g>
 <text x="330" y="158" font-size="15" class="muted" {anim("rise", .6, .5)}>Fullstack · Python / FastAPI / React</text>
@@ -119,7 +118,7 @@ def graph(weeks):
             rects.append(f'<rect class="a fb" style="animation:pop .35s {.2 + wi * .022:.3f}s both" x="{x0 + wi * (cell + gap)}" '
                          f'y="{y0 + d.weekday() * (cell + gap)}" width="{cell}" height="{cell}" rx="3" fill="{shades[lvl]}"/>')
     total = sum(c for w in weeks for _, c in w)
-    body = (f'<text x="32" y="30" font-size="15" font-weight="600">刀 {total} contributions in the last year</text>'
+    body = (f'<text x="32" y="30" font-size="15" font-weight="600">{total} contributions in the last year</text>'
             f'<text x="808" y="30" font-size="13" text-anchor="end" class="muted mono">github.com/Tastanbai</text>' + "".join(rects))
     return svg(y0 + 7 * (cell + gap) + 22, body)
 
@@ -144,7 +143,7 @@ def months_card(months, active, best_streak, busiest):
     sx = 650
     stat = lambda y, v, label, d: (f'<g {anim("rise", .5, d)}><text x="{sx}" y="{y}" font-size="30" font-weight="700">{v}</text>'
                                    f'<text x="{sx}" y="{y + 20}" font-size="13" class="muted">{label}</text></g>')
-    body = (f'<text x="32" y="34" font-size="15" font-weight="600">稽古 · Monthly activity</text>' + "".join(bars)
+    body = (f'<text x="32" y="34" font-size="15" font-weight="600">Monthly activity</text>' + "".join(bars)
             + f'<line x1="626" y1="56" x2="626" y2="228" stroke="{LINE}"/>'
             + stat(86, best_streak, "day best streak", 1.0)
             + stat(146, active, "active days", 1.15)
@@ -153,9 +152,9 @@ def months_card(months, active, best_streak, busiest):
 
 
 TILES = [
-    ("build", RED, "道 BUILD", "Scano", "Media & social monitoring: FastAPI, React, scrapers for 10+ platforms, LLM analyst"),
-    ("automate", GOLD, "刀 AUTOMATE", "ERP · 1C", "ERP, timesheets with 1C export, safety testing, school systems for 10k+ users"),
-    ("ai", "#e8a0ae", "心 AI", "LLM", "Claude / OpenAI API, Whisper, assistants; daily work with Claude Code"),
+    ("build", RED, "BUILD", "Scano", "Media & social monitoring: FastAPI, React, scrapers for 10+ platforms, LLM analyst"),
+    ("automate", GOLD, "AUTOMATE", "ERP · 1C", "ERP, timesheets with 1C export, safety testing, school systems for 10k+ users"),
+    ("ai", "#e8a0ae", "AI", "LLM", "Claude / OpenAI API, Whisper, assistants; daily work with Claude Code"),
 ]
 
 
