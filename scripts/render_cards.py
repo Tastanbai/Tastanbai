@@ -93,8 +93,21 @@ def hero():
 </linearGradient>
 <radialGradient id="sun"><stop offset="0" stop-color="{RED}" stop-opacity=".9"/><stop offset="1" stop-color="{RED}" stop-opacity=".75"/></radialGradient></defs>
 <circle cx="690" cy="140" r="96" fill="url(#sun)" {anim("fade", 1.2, 0)}/>
+<g fill="#0b0a0c" {anim("rise", 1, .5)}>
+<path d="M664 74 Q690 40 716 74 Q702 60 690 62 Q678 60 664 74Z" fill="{GOLD}"/>
+<path d="M674 92 Q674 70 690 68 Q706 70 706 92 L712 98 L668 98Z"/>
+<circle cx="690" cy="104" r="11"/>
+<path d="M650 124 Q690 108 730 124 L742 150 L722 156 L716 140 L664 140 L658 156 L638 150Z"/>
+<path d="M666 138 L714 138 L716 176 L664 176Z"/>
+<path d="M662 172 L718 172 L738 236 L642 236Z"/>
+<path d="M670 176 L676 236 L670 236Z" fill="#2a2326"/>
+<path d="M710 176 L704 236 L710 236Z" fill="#2a2326"/>
+<path d="M718 150 L724 146 L728 152 L722 156Z"/>
+<g transform="rotate(-38 724 150)"><rect x="722" y="58" width="4" height="92" rx="1" fill="#d9d4cc"/><rect x="719" y="148" width="10" height="3" fill="{GOLD}"/><rect x="721.5" y="151" width="5" height="18" fill="#0b0a0c"/></g>
+<path d="M668 160 L644 214 L650 216 L674 166Z"/>
+</g>
 <g>{petals}</g>
-<line x1="610" y1="236" x2="800" y2="40" stroke="{INK}" stroke-width="2.5" stroke-dasharray="900" class="a" style="animation:slash .9s 1s both"/>
+<line x1="610" y1="236" x2="800" y2="40" stroke="{INK}" stroke-width="2.5" stroke-dasharray="900" opacity="0" class="a" style="animation:slash .9s 1s both"/>
 <text x="40" y="56" font-size="14" class="mono muted" {anim("fade", .6, 0)}>~/tastanbai $ whoami</text>
 <text x="40" y="108" font-size="46" font-weight="700" {anim("rise", .7, .15)}>Tastanbek</text>
 <g {anim("rise", .7, .3)}><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullayev</text></g>
