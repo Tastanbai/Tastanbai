@@ -21,5 +21,5 @@ text{font-family:-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif;fill:
 <circle cx="240" cy="34" r="6" fill="#c9a227"/>
 <circle cx="240" cy="34" r="6" fill="none" stroke="#c9a227" class="a" style="animation:pulse 2s 1.38s infinite"/>
 <text x="22" y="40" font-size="13" font-weight="700" class="mono jp" fill="#c9a227" style="fill:#c9a227">刀 AUTOMATE</text>
-<text x="22" y="86" font-size="30" font-weight="700">ERP · 1С</text>
-<text x="22" y="120" font-size="14" class="muted"><tspan x="22" dy="0">ERP, учёт табелей с выгрузкой</tspan><tspan x="22" dy="19">в 1С, тесты по ОТ, школьные</tspan><tspan x="22" dy="19">системы на 10k+ людей</tspan></text></g></svg>
+<text x="22" y="86" font-size="30" font-weight="700">ERP · 1C</text>
+<text x="22" y="120" font-size="14" class="muted"><tspan x="22" dy="0">ERP, timesheets with 1C</tspan><tspan x="22" dy="19">export, safety testing,</tspan><tspan x="22" dy="19">school systems for 10k+ users</tspan></text></g></svg>
