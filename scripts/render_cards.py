@@ -97,7 +97,6 @@ def hero():
 <radialGradient id="sun"><stop offset="0" stop-color="{RED}" stop-opacity=".9"/><stop offset="1" stop-color="{RED}" stop-opacity=".75"/></radialGradient></defs>
 <image x="584" y="22" width="246" height="246" href="data:image/jpeg;base64,{SAMURAI}" {anim("fade", 1.2, .2)}/>
 <g>{petals}</g>
-<text x="40" y="56" font-size="14" class="mono muted" {anim("fade", .6, 0)}>~/tastanbai $ whoami</text>
 <text x="40" y="108" font-size="46" font-weight="700" {anim("rise", .7, .15)}>Tastanbek</text>
 <g {anim("rise", .7, .3)}><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullayev</text></g>
 <text x="330" y="158" font-size="15" class="muted" {anim("rise", .6, .5)}>Fullstack · Python / FastAPI / React</text>
