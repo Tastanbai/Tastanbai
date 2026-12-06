@@ -98,8 +98,8 @@ def hero():
 <line x1="610" y1="236" x2="800" y2="40" stroke="{INK}" stroke-width="2.5" stroke-dasharray="900" class="a" style="animation:slash .9s 1s both"/>
 <text x="40" y="56" font-size="14" class="mono muted" {anim("fade", .6, 0)}>道 · ~/tastanbai $ whoami</text>
 <text x="40" y="108" font-size="46" font-weight="700" {anim("rise", .7, .15)}>Tastanbek</text>
-<g {anim("rise", .7, .3)}><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullaev</text></g>
-<text x="300" y="158" font-size="15" class="muted" {anim("rise", .6, .5)}>Fullstack · Python / FastAPI / React</text>
+<g {anim("rise", .7, .3)}><text x="40" y="158" font-size="46" font-weight="700" fill="url(#shine)">Baidullayev</text></g>
+<text x="330" y="158" font-size="15" class="muted" {anim("rise", .6, .5)}>Fullstack · Python / FastAPI / React</text>
 {''.join(chip_svg)}
 <g {anim("fade", .6, 2)}>
 <circle cx="46" cy="258" r="4" fill="{RED}" class="a" style="animation:pulse 1.6s 2.4s infinite"/>
