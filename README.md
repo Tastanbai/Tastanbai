@@ -7,8 +7,7 @@
 <img src="./cards/tile-ai.svg" width="32.5%" alt="AI"/>
 </p>
 
-<h2 align="center">Selected projects</h2>
-<p align="center"><sub>Production systems built for companies and clients. Source code is private under NDA, available for review on request.</sub></p>
+<p align="center"><img src="./cards/projects-header.svg" width="100%" alt="Selected projects — source code private under NDA, available on request"/></p>
 
 <p align="center">
 <img src="./cards/project-monitoring.svg" width="49.5%" alt="Media & social monitoring platform"/>

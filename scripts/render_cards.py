@@ -252,12 +252,21 @@ def project(i, key, col, title, stack, points):
 
 
 
+def section_header():
+    body = (f'<g {anim("rise", .6, .1)}><rect x="40" y="30" width="4" height="36" rx="2" fill="{RED}"/>'
+            f'<text x="58" y="56" font-size="26" font-weight="700">Selected projects</text></g>'
+            f'<text x="58" y="88" font-size="14" class="muted" {anim("fade", .6, .4)}>Production systems built for companies and clients · '
+            f'source code is private under NDA, available on request</text>')
+    return svg(112, body)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     total, weeks = load_days()
     active, best_streak, busiest, months = stats(weeks)
     files = {"hero.svg": hero(), "graph.svg": graph(weeks),
-             "months.svg": months_card(months, active, best_streak, busiest)}
+             "months.svg": months_card(months, active, best_streak, busiest),
+             "projects-header.svg": section_header()}
     for i, t in enumerate(TILES):
         files[f"tile-{t[0]}.svg"] = tile(i, *t)
     for i, pr in enumerate(PROJECTS):
